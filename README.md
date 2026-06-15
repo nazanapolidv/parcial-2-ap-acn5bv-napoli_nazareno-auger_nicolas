@@ -9,9 +9,9 @@
 
 ## Versión del documento
 
-* **Versión:** 0.4
-* **Estado:** Se incorpora análisis inicial de requerimientos e historias de usuario.
-- **Fecha:** 14/06/2026
+- **Versión:** 0.6
+- **Estado:** Se incorporan milestones, historias de usuario por milestone, estimaciones, responsables y ajuste metodológico.
+- **Fecha:** 15/06/2026
 - **Integrantes:** Auger Nicolás - Napoli Nazareno
 
 ---
@@ -152,10 +152,6 @@ El análisis de interesados nos permite comprender qué espera cada actor del si
 A partir del análisis realizado, identificamos que los stakeholders más críticos para el éxito del proyecto son el tutor principal, el niño usuario y el equipo de desarrollo. El tutor principal valida la seguridad y utilidad del sistema; el niño usuario determina la aceptación real de la plataforma; y el equipo de desarrollo convierte los requerimientos en una solución funcional.
 
 También consideramos relevantes al tutor secundario y al adulto autorizado, ya que representan casos de uso importantes dentro del modelo de relaciones controladas. Por este motivo, el diseño del sistema debe contemplar permisos diferenciados, comunicación restringida, trazabilidad de acciones y una experiencia de uso clara para cada tipo de usuario.
-
----
-
-# Punto 3 — Metodología ágil seleccionada
 
 ---
 
@@ -457,6 +453,184 @@ A partir del análisis realizado, identificamos que los requerimientos más impo
 
 ---
 
+# Milestones, historias de usuario, estimaciones, responsables y ajuste metodológico
+
+---
+
+## Introducción
+
+En esta sección organizamos los requerimientos del proyecto en tres milestones principales. Cada milestone representa una etapa relevante del MVP y agrupa historias de usuario asociadas a funcionalidades concretas.
+
+Además, incorporamos una estimación inicial de esfuerzo, asignamos responsables a cada item y documentamos una situación posible donde deberíamos ajustar la metodología de trabajo.
+
+Para las estimaciones utilizaremos **Story Points**, ya que nos permiten medir el esfuerzo relativo de cada historia considerando complejidad, incertidumbre, volumen de trabajo y riesgo técnico. Usaremos la escala: **1, 2, 3, 5, 8 y 13 puntos**.
+
+---
+
+## Milestone 1 — Base del sistema y gestión de usuarios
+
+### Objetivo del milestone
+
+Construir la base inicial del sistema, contemplando el modelo de usuarios, roles, autenticación, cuentas jerárquicas y gestión inicial de permisos. Este milestone es fundamental porque el resto de las funcionalidades dependen de una estructura segura y bien definida de usuarios.
+
+### Historias de usuario
+
+| ID | Historia de usuario | Prioridad | Estimación | Responsable | Estado |
+|---|---|---|---|---|---|
+| HU-01 | Como tutor principal, queremos crear una cuenta para nuestro hijo, para que pueda utilizar la plataforma dentro de un entorno seguro y supervisado. | Alta | 5 SP | Nico | To Do |
+| HU-02 | Como tutor principal, queremos agregar un tutor secundario, para compartir la supervisión y gestión de la cuenta del menor. | Media | 3 SP | Naza | To Do |
+| HU-03 | Como tutor, queremos registrar o aprobar adultos autorizados, para permitir comunicaciones limitadas con el niño asociado. | Alta | 5 SP | Naza | To Do |
+| HU-04 | Como niño usuario, queremos iniciar sesión mediante un mecanismo simplificado, para acceder a la plataforma de forma segura y adecuada a nuestra edad. | Alta | 5 SP | Nico | To Do |
+
+### Criterios generales de aceptación
+
+- El sistema debe diferenciar correctamente los roles: tutor principal, tutor secundario, adulto autorizado e hijo.
+- El tutor principal debe tener control sobre las cuentas asociadas.
+- El hijo no debe poder modificar permisos ni estructura de relaciones.
+- Las acciones relevantes deben quedar registradas para auditoría.
+- La autenticación del niño debe ser simple y segura.
+
+---
+
+## Milestone 2 — Comunicación segura y contactos autorizados
+
+### Objetivo del milestone
+
+Implementar las funcionalidades principales de comunicación del MVP, asegurando que toda interacción ocurra únicamente entre contactos previamente autorizados. Este milestone incluye solicitudes de contacto, chat de texto, audios, grupos básicos y bloqueo de contactos.
+
+### Historias de usuario
+
+| ID | Historia de usuario | Prioridad | Estimación | Responsable | Estado |
+|---|---|---|---|---|---|
+| HU-05 | Como niño usuario, queremos solicitar contacto con otro niño, para poder comunicarnos solo si ambos tutores lo aprueban. | Alta | 8 SP | Nico | To Do |
+| HU-06 | Como niño usuario, queremos enviar mensajes de texto a contactos autorizados, para comunicarnos dentro de un entorno seguro. | Alta | 8 SP | Naza | To Do |
+| HU-07 | Como niño usuario, queremos enviar audios a nuestros contactos autorizados, para comunicarnos de una manera más simple y natural. | Media | 5 SP | Nico | To Do |
+| HU-08 | Como niño usuario, queremos crear grupos con contactos previamente aprobados, para conversar con más de un contacto dentro de la plataforma. | Media | 8 SP | Naza | To Do |
+| HU-09 | Como niño usuario, queremos bloquear a un contacto, para impedir que nos envíe mensajes o visualice nuestro estado. | Media | 3 SP | Nico | To Do |
+
+### Criterios generales de aceptación
+
+- Ningún niño debe poder comunicarse con usuarios no autorizados.
+- La solicitud de contacto entre niños debe requerir aprobación de ambos tutores.
+- Los mensajes y audios deben quedar registrados.
+- Los grupos solo podrán incluir niños que ya sean contactos previos.
+- El bloqueo debe impedir el envío de mensajes y debe ser visible para el tutor.
+
+---
+
+## Milestone 3 — Supervisión parental, alertas y moderación
+
+### Objetivo del milestone
+
+Incorporar las funcionalidades de supervisión parental, prevención de riesgos digitales, alertas, moderación automática de imágenes, auditoría y exportación de evidencia. Este milestone representa el diferencial principal del proyecto, ya que convierte la seguridad en una propiedad estructural del sistema.
+
+### Historias de usuario
+
+| ID | Historia de usuario | Prioridad | Estimación | Responsable | Estado |
+|---|---|---|---|---|---|
+| HU-10 | Como tutor, queremos visualizar un dashboard con la actividad del niño, para supervisar conversaciones, contactos, grupos y métricas de uso. | Alta | 8 SP | Naza | To Do |
+| HU-11 | Como tutor, queremos recibir alertas cuando el sistema detecte posibles conductas de riesgo, para intervenir rápidamente ante situaciones sensibles. | Alta | 8 SP | Nico | To Do |
+| HU-12 | Como sistema de moderación, queremos analizar imágenes antes de su envío, para bloquear contenido inapropiado y evitar que llegue al destinatario. | Alta | 8 SP | Nico | To Do |
+| HU-13 | Como tutor, queremos visualizar eventos de auditoría, para conocer acciones relevantes realizadas dentro del sistema. | Alta | 5 SP | Naza | To Do |
+| HU-14 | Como tutor, queremos exportar evidencia de conversaciones, alertas o eventos relevantes, para contar con respaldo ante situaciones de riesgo. | Media | 5 SP | Naza | To Do |
+
+### Criterios generales de aceptación
+
+- El dashboard debe mostrar información clara y útil para el tutor.
+- Las alertas deben clasificarse por nivel de riesgo.
+- Las alertas rojas deben generar notificación al tutor.
+- Las imágenes inapropiadas deben bloquearse antes del envío.
+- Los eventos relevantes deben quedar registrados.
+- El tutor debe poder exportar evidencia cuando sea necesario.
+
+---
+
+## Resumen general de estimaciones
+
+| Milestone | Cantidad de historias | Story Points totales |
+|---|---|---|
+| Milestone 1 — Base del sistema y gestión de usuarios | 4 | 18 SP |
+| Milestone 2 — Comunicación segura y contactos autorizados | 5 | 32 SP |
+| Milestone 3 — Supervisión parental, alertas y moderación | 5 | 34 SP |
+| **Total estimado** | **14 historias** | **84 SP** |
+
+---
+
+## Asignación general de responsables
+
+| Responsable | Historias asignadas | Story Points asignados |
+|---|---|---|
+| Nico | HU-01, HU-04, HU-05, HU-07, HU-09, HU-11, HU-12 | 42 SP |
+| Naza | HU-02, HU-03, HU-06, HU-08, HU-10, HU-13, HU-14 | 42 SP |
+
+La asignación se distribuye de manera equilibrada entre los dos integrantes del equipo. Nico queda orientado a autenticación, contactos, audios, bloqueo, alertas y moderación. Naza queda orientado a tutores, adultos autorizados, chat, grupos, dashboard, auditoría y exportación de evidencia.
+
+---
+
+## Organización en el tablero
+
+Las historias deberán cargarse como issues o tarjetas dentro del tablero del proyecto. Cada item deberá contener:
+
+- ID de historia.
+- Título.
+- Descripción.
+- Criterios de aceptación.
+- Milestone asociado.
+- Responsable.
+- Estimación en Story Points.
+- Estado dentro del flujo Kanban.
+
+### Columnas del tablero
+
+| Columna | Uso |
+|---|---|
+| Backlog | Historias identificadas pero aún no iniciadas. |
+| To Do | Historias seleccionadas para trabajar. |
+| In Progress | Historias en desarrollo o documentación. |
+| Review | Historias terminadas que requieren revisión. |
+| Testing / Validación | Historias que requieren prueba o validación final. |
+| **Blocked / Riesgo** | Tareas detenidas o con dependencia crítica. |
+| Done | Historias finalizadas. |
+
+---
+
+## Ajuste metodológico propuesto
+
+### Situación detectada
+
+Durante el avance del proyecto, identificamos que las funcionalidades relacionadas con **alertas de riesgo**, **moderación de imágenes** y **auditoría** presentan mayor complejidad e incertidumbre de la prevista inicialmente. Estas funcionalidades no solo requieren desarrollo técnico, sino también validación de reglas de negocio, criterios de seguridad, privacidad y trazabilidad.
+
+Además, al tratarse de una plataforma orientada a menores, cualquier error en estas funcionalidades puede afectar directamente la confianza del sistema y la percepción de seguridad por parte de los tutores.
+
+### Problema metodológico
+
+La planificación inicial proponía trabajar con sprints amplios y milestones funcionales. Sin embargo, al detectar mayor riesgo técnico en el tercer milestone, consideramos que mantener la misma forma de trabajo podría generar retrasos, acumulación de tareas críticas al final del proyecto y menor capacidad de corrección.
+
+### Ajuste en la metodología
+
+Para responder a esta situación, proponemos ajustar la metodología Scrum + Kanban de la siguiente manera:
+
+- Dividir las historias de mayor complejidad en tareas más pequeñas.
+- Incorporar revisiones técnicas intermedias dentro del sprint.
+- Priorizar antes las funcionalidades de alerta y moderación para reducir incertidumbre.
+- Agregar una columna específica en el tablero llamada **Blocked / Riesgo**, para visualizar tareas detenidas o con dependencia crítica.
+- Realizar una mini-retrospectiva al finalizar cada milestone, aunque no coincida exactamente con el cierre de un sprint.
+- Reestimar las historias afectadas si se detecta mayor complejidad técnica.
+
+### Justificación del ajuste
+
+Este ajuste mantiene el enfoque ágil del proyecto, ya que permite adaptar el proceso de trabajo frente a nueva información. En lugar de sostener una planificación rígida, buscamos conservar control sobre el avance, reducir riesgos y mejorar la calidad de las funcionalidades más sensibles.
+
+La adaptación no modifica el objetivo general del proyecto, sino que mejora la forma de organizar el trabajo para cumplirlo de manera más realista.
+
+---
+
+### Link Trello
+
+Link a tablero Trello: [Acá](https://trello.com/b/AtFideBr/adm-de-proyectos-parcial-2)
+
+---
+
 ## Registro de versiones
 
 | Versión | Descripción | Responsable | Fecha |
@@ -465,3 +639,5 @@ A partir del análisis realizado, identificamos que los requerimientos más impo
 | 0.2 | Incorporación del análisis de interesados y perfiles de stakeholders. | Auger - Napoli | 14/06/2026 |
 | 0.3 | Incorporación de la metodología ágil seleccionada: Scrum + Kanban. | Auger - Napoli | 14/06/2026 |
 | 0.4 | Incorporación del análisis de requerimientos funcionales, no funcionales e historias de usuario iniciales. | Auger - Napoli | 14/06/2026 |
+| 0.5 | Incorporación del tablero de seguimiento del proyecto. | Auger - Napoli | 15/06/2026 |
+| 0.6 | Incorporación de milestones, historias por milestone, estimaciones, responsables y ajuste metodológico. | Auger - Napoli | 15/06/2026 |
