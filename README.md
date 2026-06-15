@@ -1,4 +1,4 @@
-![Version](https://img.shields.io/badge/versión-0.3-blue)
+![Version](https://img.shields.io/badge/versión-0.4-blue)
 ![Estado](https://img.shields.io/badge/estado-en%20progreso-orange)
 
 # Objetivo general del proyecto
@@ -9,8 +9,8 @@
 
 ## Versión del documento
 
-- **Versión:** 0.3
-- **Estado:** Se incorpora la metodología ágil de trabajo.
+* **Versión:** 0.4
+* **Estado:** Se incorpora análisis inicial de requerimientos e historias de usuario.
 - **Fecha:** 14/06/2026
 - **Integrantes:** Auger Nicolás - Napoli Nazareno
 
@@ -290,10 +290,178 @@ Esta metodología resulta adecuada para nuestro proyecto porque permite construi
 
 ---
 
+## Requerimientos funcionales
+
+| ID | Requerimiento funcional | Descripción | Prioridad |
+|---|---|---|---|
+| RF-01 | Gestión de usuarios y roles | El sistema debe permitir crear y administrar usuarios con roles diferenciados: tutor principal, tutor secundario, adulto autorizado e hijo. | Alta |
+| RF-02 | Registro de cuenta hijo | El tutor principal debe poder crear una cuenta asociada a un niño menor de 10 años. | Alta |
+| RF-03 | Gestión de tutores secundarios | El tutor principal debe poder agregar otros tutores para colaborar en la supervisión del menor. | Media |
+| RF-04 | Gestión de adultos autorizados | El tutor debe poder crear o aprobar adultos autorizados para comunicarse únicamente con un niño específico. | Alta |
+| RF-05 | Solicitud y aprobación de contactos | El sistema debe permitir solicitudes de contacto entre niños, requiriendo aprobación de ambos tutores. | Alta |
+| RF-06 | Chat de texto | Los niños deben poder enviar y recibir mensajes de texto únicamente con contactos previamente autorizados. | Alta |
+| RF-07 | Envío de audios | El sistema debe permitir el envío y recepción de audios entre contactos autorizados. | Media |
+| RF-08 | Grupos básicos | Los niños deben poder crear grupos con contactos previos, siempre sujetos a aprobación del tutor. | Media |
+| RF-09 | Dashboard parental | El tutor debe poder visualizar actividad, contactos, grupos, alertas y métricas de uso desde un panel de supervisión. | Alta |
+| RF-10 | Sistema de alertas | El sistema debe detectar posibles conductas de riesgo mediante palabras clave, contexto, frecuencia, reincidencia y score acumulado. | Alta |
+| RF-11 | Moderación de imágenes | El sistema debe analizar imágenes antes del envío y bloquear automáticamente aquellas que contengan contenido inapropiado. | Alta |
+| RF-12 | Sistema de bloqueo | El niño debe poder bloquear contactos y el tutor debe poder visualizar el motivo, gestionar o revertir el bloqueo. | Media |
+| RF-13 | Gestión de dispositivos | El tutor debe poder visualizar dispositivos asociados a la cuenta del niño y revocar accesos. | Media |
+| RF-14 | Persistencia y auditoría | El sistema debe almacenar mensajes, audios, eventos, alertas, intentos bloqueados y acciones del tutor para garantizar trazabilidad. | Alta |
+
+---
+
+## Requerimientos no funcionales
+
+| ID | Requerimiento no funcional | Descripción | Prioridad |
+|---|---|---|---|
+| RNF-01 | Seguridad | La plataforma debe proteger la información mediante cifrado en tránsito, cifrado en almacenamiento y controles de acceso por rol. | Alta |
+| RNF-02 | Privacidad | El sistema debe evitar la exposición innecesaria de datos personales y limitar el acceso a la información según el rol del usuario. | Alta |
+| RNF-03 | Trazabilidad | Toda acción relevante debe quedar registrada para permitir auditoría, revisión y exportación de evidencia. | Alta |
+| RNF-04 | Usabilidad infantil | La interfaz del niño debe ser simple, clara y adecuada para usuarios menores de 10 años. | Alta |
+| RNF-05 | Usabilidad para tutores | El dashboard parental debe presentar información de manera comprensible, ordenada y accionable. | Alta |
+| RNF-06 | Disponibilidad | La plataforma debe permitir acceso estable a las funcionalidades principales durante el uso cotidiano. | Media |
+| RNF-07 | Escalabilidad | La arquitectura debe permitir ampliar funcionalidades futuras, como llamadas, videollamadas o IA avanzada, aunque no formen parte del MVP. | Media |
+| RNF-08 | Mantenibilidad | El código y la documentación deben organizarse de forma clara para facilitar cambios, correcciones y evolución del proyecto. | Alta |
+| RNF-09 | Rendimiento | El sistema debe procesar mensajes, alertas y validaciones de contenido en tiempos aceptables para no afectar la experiencia de uso. | Media |
+| RNF-10 | Compatibilidad multiplataforma | El sistema debe contemplar una arquitectura que permita su uso desde frontend web y aplicación mobile. | Media |
+
+---
+
+## Historias de usuario iniciales
+
+### HU-01 — Crear cuenta hijo
+**Como** tutor principal, **queremos** crear una cuenta para nuestro hijo, **para** que pueda utilizar la plataforma dentro de un entorno seguro y supervisado.
+**Criterios de aceptación:**
+* El tutor principal debe poder cargar los datos básicos del niño.
+* La cuenta hijo debe quedar asociada al tutor que la creó.
+* El niño no debe poder modificar la estructura de permisos del sistema.
+* La cuenta debe quedar disponible para ser utilizada con autenticación simplificada.
+
+### HU-02 — Agregar tutor secundario
+**Como** tutor principal, **queremos** agregar un tutor secundario, **para** compartir la supervisión y gestión de la cuenta del menor.
+**Criterios de aceptación:**
+* El tutor principal debe poder invitar o registrar un tutor secundario.
+* El tutor secundario debe quedar asociado al niño correspondiente.
+* El sistema debe diferenciar permisos entre tutor principal y tutor secundario.
+* La acción debe quedar registrada en la auditoría del sistema.
+
+### HU-03 — Aprobar contacto entre niños
+**Como** tutores responsables, **queremos** aprobar las solicitudes de contacto entre niños, **para** asegurar que la comunicación se habilite únicamente entre usuarios autorizados.
+**Criterios de aceptación:**
+* Un niño debe poder solicitar contacto con otro niño.
+* Ambos tutores deben recibir la solicitud.
+* La comunicación solo debe habilitarse si ambos tutores aprueban.
+* Si alguno de los tutores rechaza la solicitud, el contacto no debe habilitarse.
+
+### HU-04 — Enviar mensajes de texto
+**Como** niño usuario, **queremos** enviar mensajes de texto a nuestros contactos autorizados, **para** comunicarnos dentro de un entorno seguro.
+**Criterios de aceptación:**
+* El niño solo debe poder enviar mensajes a contactos aprobados.
+* El mensaje debe quedar registrado en el historial.
+* El tutor debe poder visualizar la conversación desde el dashboard.
+* El sistema debe analizar el contenido del mensaje para detectar posibles riesgos.
+
+### HU-05 — Enviar audios
+**Como** niño usuario, **queremos** enviar audios a nuestros contactos autorizados, **para** comunicarnos de una manera más simple y natural.
+**Criterios de aceptación:**
+* El niño debe poder grabar y enviar un audio.
+* El audio debe quedar disponible para el contacto autorizado.
+* El tutor debe poder acceder al audio desde la supervisión parental.
+* El sistema debe permitir utilizar la transcripción del audio para análisis de alertas.
+
+### HU-06 — Crear grupo básico
+**Como** niño usuario, **queremos** crear un grupo con contactos previamente aprobados, **para** comunicarnos con más de un amigo dentro de la plataforma.
+**Criterios de aceptación:**
+* El grupo solo puede incluir niños que ya sean contactos autorizados.
+* La creación del grupo debe requerir aprobación del tutor.
+* Los tutores deben poder visualizar la actividad del grupo.
+* Los tutores no deben participar dentro de la conversación del grupo.
+
+### HU-07 — Visualizar dashboard parental
+**Como** tutor, **queremos** visualizar un dashboard con la actividad del niño, **para** supervisar conversaciones, contactos, grupos, alertas y métricas de uso.
+**Criterios de aceptación:**
+* El dashboard debe mostrar conversaciones y actividad relevante.
+* El tutor debe poder visualizar contactos frecuentes.
+* El tutor debe poder consultar alertas generadas.
+* El tutor debe poder acceder a métricas básicas de uso.
+
+### HU-08 — Recibir alertas de riesgo
+**Como** tutor, **queremos** recibir alertas cuando el sistema detecte posibles conductas de riesgo, **para** intervenir rápidamente ante situaciones de grooming, acoso, amenazas o contenido inapropiado.
+**Criterios de aceptación:**
+* El sistema debe clasificar interacciones como verde, amarillo o rojo.
+* Las alertas amarillas deben quedar visibles en el dashboard.
+* Las alertas rojas deben generar una notificación al tutor.
+* La conversación marcada debe conservar evidencia asociada.
+
+### HU-09 — Bloquear imágenes inapropiadas
+**Como** sistema de moderación, **queremos** analizar las imágenes antes de su envío, **para** bloquear contenido inapropiado y evitar que llegue al destinatario.
+**Criterios de aceptación:**
+* La imagen debe analizarse antes de ser enviada.
+* Si se detecta contenido inapropiado, el envío debe bloquearse.
+* El sistema debe registrar el evento de bloqueo.
+* El tutor debe recibir una notificación con el motivo del bloqueo.
+* La imagen bloqueada no debe almacenarse para preservar la privacidad.
+
+### HU-10 — Bloquear contacto
+**Como** niño usuario, **queremos** bloquear a un contacto, **para** impedir que nos envíe mensajes o visualice nuestro estado.
+**Criterios de aceptación:**
+* El niño debe poder bloquear un contacto autorizado.
+* El contacto bloqueado no debe poder enviar mensajes.
+* El tutor debe poder visualizar el bloqueo y su motivo.
+* El tutor debe poder desbloquear el contacto si lo considera necesario.
+
+### HU-11 — Gestionar dispositivos
+**Como** tutor, **queremos** visualizar y administrar los dispositivos asociados a la cuenta del niño, **para** controlar desde dónde se accede a la plataforma.
+**Criterios de aceptación:**
+* El tutor debe poder ver los dispositivos vinculados.
+* El tutor debe poder revocar el acceso de un dispositivo.
+* Las acciones sobre dispositivos deben quedar registradas.
+* El niño debe autenticarse mediante un mecanismo simplificado, como PIN y dispositivo asociado.
+
+### HU-12 — Exportar evidencia
+**Como** tutor, **queremos** exportar evidencia de conversaciones, alertas o eventos relevantes, **para** contar con respaldo ante situaciones de riesgo.
+**Criterios de aceptación:**
+* El tutor debe poder seleccionar una conversación, alerta o evento.
+* El sistema debe generar una exportación con información relevante.
+* La evidencia debe respetar la trazabilidad del sistema.
+* La acción de exportación debe quedar registrada.
+
+---
+
+## Clasificación inicial de requerimientos por prioridad
+
+| Prioridad | Requerimientos incluidos |
+|---|---|
+| Alta | Gestión de usuarios, cuenta hijo, contactos autorizados, chat de texto, dashboard parental, sistema de alertas, moderación de imágenes, auditoría y seguridad. |
+| Media | Tutores secundarios, audios, grupos básicos, bloqueo de contactos, gestión de dispositivos y compatibilidad multiplataforma. |
+| Baja / futura | Llamadas, videollamadas, canales de voz e inteligencia artificial avanzada. Estas funcionalidades quedan fuera del MVP. |
+
+---
+
+## Alcance funcional del MVP
+Para esta primera versión del producto, consideramos que el MVP debe concentrarse en las funcionalidades necesarias para validar el concepto central del proyecto: una plataforma de comunicación infantil con control parental real y prevención de riesgos digitales.
+Por lo tanto, el MVP incluirá:
+* Gestión de tutores e hijos.
+* Contactos autorizados.
+* Chat de texto.
+* Envío de audios.
+* Grupos básicos.
+* Dashboard parental.
+
+Quedan excluidas de esta etapa las llamadas, videollamadas, canales de voz e inteligencia artificial avanzada, ya que podrían ampliar demasiado el alcance inicial y afectar la viabilidad del desarrollo dentro del tiempo disponible.
+---
+
+## Conclusión del análisis de requerimientos
+A partir del análisis realizado, identificamos que los requerimientos más importantes del proyecto se relacionan con la seguridad, la supervisión parental, la restricción de contactos y la trazabilidad de la actividad. Estas funcionalidades son centrales porque permiten diferenciar la plataforma de una aplicación de mensajería tradicional. Las historias de usuario definidas nos permiten transformar las necesidades del proyecto en elementos concretos de trabajo, que luego podrán cargarse en el tablero de seguimiento como issues o tarjetas. De esta manera, cada requerimiento podrá ser priorizado, asignado a un responsable, estimado y vinculado a una versión o milestone del proyecto.
+
+---
+
 ## Registro de versiones
 
 | Versión | Descripción | Responsable | Fecha |
 |---|---|---|---|
 | 0.1 | Creación del documento inicial con objetivo general SMART y OKR del proyecto. | Auger - Napoli | 14/06/2026 |
 | 0.2 | Incorporación del análisis de interesados y perfiles de stakeholders. | Auger - Napoli | 14/06/2026 |
-| 0.3 | Incorporación de la metodología ágil seleccionada: Scrum + Kanban. | Equipo del proyecto | A completar |
+| 0.3 | Incorporación de la metodología ágil seleccionada: Scrum + Kanban. | Auger - Napoli | 14/06/2026 |
+| 0.4 | Incorporación del análisis de requerimientos funcionales, no funcionales e historias de usuario iniciales. | Auger - Napoli | 14/06/2026 |
